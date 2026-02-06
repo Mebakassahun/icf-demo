@@ -49,10 +49,10 @@ class AssetAggregationAcrossPagesTest extends PerformanceTestBase {
     }, 'umamiFrontAndRecipePagesAuthenticated');
 
     $expected = [
-      'ScriptCount' => 3,
-      'ScriptBytes' => 73750,
+      'ScriptCount' => 6,
+      'ScriptBytes' => 204618,
       'StylesheetCount' => 5,
-      'StylesheetBytes' => 79400,
+      'StylesheetBytes' => 81750,
     ];
     $this->assertMetrics($expected, $performance_data);
   }
@@ -70,10 +70,10 @@ class AssetAggregationAcrossPagesTest extends PerformanceTestBase {
       $this->doRequests();
     }, 'umamiFrontAndRecipePagesEditor');
     $expected = [
-      'ScriptCount' => 5,
-      'ScriptBytes' => 262800,
+      'ScriptCount' => 8,
+      'ScriptBytes' => 397256,
       'StylesheetCount' => 5,
-      'StylesheetBytes' => 203850,
+      'StylesheetBytes' => 204350,
     ];
     $this->assertMetrics($expected, $performance_data);
   }

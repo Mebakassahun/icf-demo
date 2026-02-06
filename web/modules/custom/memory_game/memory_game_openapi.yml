@@ -1,0 +1,81 @@
+openapi: 3.0.0
+info:
+  title: Memory Game API
+  version: 1.0.0
+  description: Provide endpoints for Memory Game
+servers:
+  - url: https://d11-icf.ddev.site
+paths:
+  /api/memory-game:
+    get:
+      summary: Generate a new game layout
+      description: >
+        Returns meta data and a randomized 2D grid. The grid contains unique items 
+        repeated twice in random order.
+      parameters:
+        - in: query
+          name: rows
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 6
+          description: number between 1 and 6
+        - in: query
+          name: columns
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 6
+          description: number between 1 and 6
+      responses:
+        '200':
+          description: Game layout generated
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [meta, grid]
+                properties:
+                  meta:
+                    type: object
+                    required: [success, cardCount, uniqueCardCount, uniqueCards, cards]
+                    properties:
+                      success: { type: boolean }
+                      cardCount: { type: integer }
+                      uniqueCardCount: { type: integer }
+                      uniqueCards: { type: array, items: { type: string} }
+                  grid:
+                    type: array
+                    description: 2D array 
+                    items:
+                      type: array
+                      items:
+                        type: string
+              examples:
+                example:
+                  value:
+                    meta:
+                      success: true
+                      cardCount: 4
+                      uniqueCardCount: 2
+                      uniqueCards: ["D", "G"]
+                    grid:
+                      - ["G", "D"]
+                      - ["D", "G"]
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error:
+                    type: string
+              examples:
+                missingParams:
+                  value: { error: "rows and columns are required"}
+                InvalidRule:
+                  value: { error: "rows and columns must be greater than 0"}

@@ -28,9 +28,9 @@ class OpenTelemetryAuthenticatedPerformanceTest extends PerformanceTestBase {
    * Logs authenticated tracing data.
    */
   public function testAuthenticatedPerformance(): void {
-    // Replace toolbar with navigation to avoid AJAX requests while recording
-    // performance data.
-    \Drupal::service('module_installer')->uninstall(['toolbar']);
+    // Replace toolbar with navigation and uninstall history to avoid AJAX
+    // requests while recording performance data.
+    \Drupal::service('module_installer')->uninstall(['toolbar', 'history']);
     \Drupal::service('module_installer')->install(['navigation']);
     $this->doTestFrontPageAuthenticatedWarmCache();
     $this->doTestNodePageAdministrator();
@@ -128,7 +128,7 @@ class OpenTelemetryAuthenticatedPerformanceTest extends PerformanceTestBase {
     }, 'administratorNodePage');
 
     $expected = [
-      'QueryCount' => 331,
+      'QueryCount' => 354,
       'CacheGetCount' => 349,
       'CacheGetCountByBin' => [
         'config' => 91,
@@ -144,7 +144,7 @@ class OpenTelemetryAuthenticatedPerformanceTest extends PerformanceTestBase {
       'CacheSetCount' => 341,
       'CacheDeleteCount' => 0,
       'CacheTagInvalidationCount' => 0,
-      'CacheTagLookupQueryCount' => 30,
+      'CacheTagLookupQueryCount' => 32,
       'ScriptCount' => 5,
       'ScriptBytes' => 198900,
       'StylesheetCount' => 8,

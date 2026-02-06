@@ -1,0 +1,15 @@
+memory_game.endpint:
+  path: '/api/memory-game'
+  defaults:
+    _controller: '\Drupal\memory_game\Controller\MemoryGameController::generate'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+memory_game.settings:
+  path: '/admin/config/services/memory-game'
+  defaults:
+    _form: '\Drupal\memory_game\Form\MemoryGameSettingsForm'
+    _title: 'Memory Game'
+  requirements:
+    _permission: 'administer site configuration'

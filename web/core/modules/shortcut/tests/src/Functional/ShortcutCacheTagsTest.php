@@ -98,6 +98,8 @@ class ShortcutCacheTagsTest extends EntityCacheTagsTestBase {
     $this->drupalLogin($this->adminUser);
     $this->drupalGet('admin/config/system/cron');
     $expected_cache_tags = [
+      'block_view',
+      'config:block.block.title',
       'config:block_list',
       'config:shortcut.set.default',
       'config:system.menu.admin',
@@ -272,6 +274,9 @@ class ShortcutCacheTagsTest extends EntityCacheTagsTestBase {
     $this->drupalGet('admin/config/system/cron');
     $expected_cache_tags = [
       'CACHE_MISS_IF_UNCACHEABLE_HTTP_METHOD:form',
+      'block_view',
+      'config:block.block.shortcuts',
+      'config:block.block.title',
       'config:block_list',
       'config:shortcut.set.default',
       'config:system.menu.admin',

@@ -1,0 +1,6 @@
+memory_game.items_vocab:
+  title: 'Memory Game Items'
+  description: 'Config Memory Game decks items'
+  parent: system.admin_config_services
+  route_name: memory_game.settings
+  weight: 100

@@ -1,0 +1,4 @@
+services:
+  memory_game.generator:
+    class: Drupal\memory_game\Service\MemoryGameGenerator
+    arguments: ['@config.factory']
